@@ -6,7 +6,9 @@ const output = path.join(root, 'dist');
 const files = [
   ['index_namoca3.html', 'index.html'],
   ['pedido-namoca.html', 'pedido-namoca.html'],
-  ['logo_namoca_new.png', 'logo_namoca_new.png']
+  ['logo_namoca_new.png', 'logo_namoca_new.png'],
+  ['frasco.jpeg', 'frasco.jpeg'],
+  ['contenido.jpeg', 'contenido.jpeg']
 ];
 
 fs.mkdirSync(output, { recursive: true });

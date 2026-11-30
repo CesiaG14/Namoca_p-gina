@@ -76,13 +76,16 @@
       min-height: 300px;
       display: grid;
       place-items: center;
-      padding: 30px;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: #f1f3ef;
+      background: var(--white);
       color: var(--muted);
       text-align: center;
     }
+    .photo-placeholder img { display: block; width: 100%; height: clamp(260px, 30vw, 360px); object-fit: contain; }
     .photo-placeholder strong { display: block; color: var(--ink); font-size: 16px; }
     .photo-placeholder span { display: block; font-size: 13px; }
     .photo-symbol { display: none; }
@@ -95,13 +98,15 @@
       min-height: 210px;
       display: grid;
       place-items: center;
-      padding: 24px;
+      padding: 0;
+      overflow: hidden;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: #f1f3ef;
+      background: var(--white);
       color: var(--muted);
       text-align: center;
     }
+    .product-photo img { display: block; width: 100%; height: clamp(190px, 22vw, 250px); object-fit: contain; }
     .product-photo strong { display: block; color: var(--ink); }
     .product-card, .info-card, .step, .policy-card, .loyalty-card {
       padding: 20px;
@@ -190,8 +195,8 @@
           </div>
           <p class="hero-note">Un frasco · 90 tabletas · <strong>$80 MXN</strong></p>
         </div>
-        <div class="photo-placeholder" aria-label="Espacio para fotografía real del producto">
-          <div><strong>Aquí va una foto real del frasco</strong><span>Reemplaza este espacio por una foto del producto.</span></div>
+        <div class="photo-placeholder">
+          <img src="frasco.jpeg" alt="Frasco NAMOCA de tabletas dentales sabor menta, con 90 unidades">
         </div>
       </div>
     </section>
@@ -204,8 +209,12 @@
           <p>Consulta la presentación, el contenido y el precio antes de enviar tu pedido.</p>
         </div>
         <div class="product-grid">
-          <div class="product-photo"><div><strong>Foto real 1</strong>Frasco de frente</div></div>
-          <div class="product-photo"><div><strong>Foto real 2</strong>Contenido y empaque</div></div>
+          <div class="product-photo">
+            <img src="frasco.jpeg" alt="Frasco NAMOCA de frente">
+          </div>
+          <div class="product-photo">
+            <img src="contenido.jpeg" alt="Contenido y empaque de las tabletas dentales NAMOCA">
+          </div>
           <article class="product-card">
             <div class="eyebrow">Presentación</div>
             <h3>Tabletas dentales NAMOCA · Menta</h3>
@@ -229,15 +238,14 @@
           <div class="steps">
             <article class="step"><span class="step-number">1</span><div><h3>Completa el formulario</h3><p>Escribe tu nombre, teléfono, cantidad y forma de entrega. Revisa tus datos antes de enviarlo.</p></div></article>
             <article class="step"><span class="step-number">2</span><div><h3>Espera la confirmación</h3><p>NAMOCA te contactará para confirmar disponibilidad, costo final y lugar o método de entrega.</p></div></article>
-            <article class="step"><span class="step-number">3</span><div><h3>Realiza el pago acordado</h3><p>Usa únicamente el enlace oficial de pago que te comparta NAMOCA, o acuerda transferencia/contraentrega por WhatsApp.</p></div></article>
-            <article class="step"><span class="step-number">4</span><div><h3>Envía el comprobante y recibe confirmación</h3><p>Si pagaste por transferencia o con una pasarela, comparte el comprobante por WhatsApp. No envíes números de tarjeta ni contraseñas.</p></div></article>
+            <article class="step"><span class="step-number">3</span><div><h3>Confirma el método de pago</h3><p>Por WhatsApp, NAMOCA te indicará los métodos disponibles. Confirma la disponibilidad, el total y la entrega antes de pagar.</p></div></article>
+            <article class="step"><span class="step-number">4</span><div><h3>Comparte el comprobante, si aplica</h3><p>Si el método acordado requiere comprobante, compártelo por WhatsApp. No envíes números de tarjeta ni contraseñas.</p></div></article>
           </div>
           <aside class="pay-card" id="pago">
-            <div class="eyebrow">Pago seguro</div>
-            <h3>Compra solo después de confirmar tu pedido.</h3>
-            <p>El enlace de Mercado Pago debe ser creado por la cuenta oficial del negocio y mostrar el precio correcto. No ingreses información bancaria en este sitio.</p>
-            <span class="button pending" aria-disabled="true">Enlace de Mercado Pago pendiente</span>
-            <p class="fine">Antes de publicar, reemplaza este aviso por el enlace de pago real y aprobado.</p>
+            <div class="eyebrow">Pago y confirmación</div>
+            <h3>Confirma tu pedido antes de pagar.</h3>
+            <p>Este formulario no procesa pagos en línea. Después de recibir tu solicitud, NAMOCA confirmará por WhatsApp la disponibilidad, el total y los métodos de pago disponibles. No compartas datos de tarjeta ni contraseñas.</p>
+            <a class="button secondary" href="https://wa.me/527821124717?text=Hola%2C%20quiero%20consultar%20los%20m%C3%A9todos%20de%20pago%20para%20NAMOCA." target="_blank" rel="noopener noreferrer">Consultar métodos de pago</a>
           </aside>
         </div>
       </div>
@@ -272,24 +280,22 @@
         <div class="section-head">
           <div class="eyebrow">Información antes de pedir</div>
           <h2>Políticas y cuidado de tus datos.</h2>
-          <p>Completa y confirma estas condiciones con el responsable del negocio antes de publicar la página.</p>
+          <p>Consulta cómo se gestionan los pedidos, los pagos y los datos que compartes en el formulario.</p>
         </div>
         <div class="split">
           <article class="policy-card">
             <h3>Pedidos y entregas</h3>
             <p>La solicitud se confirma cuando NAMOCA verifica disponibilidad, precio total, forma de pago y entrega. El costo de entrega debe comunicarse antes del pago.</p>
             <h3>Cambios o devoluciones</h3>
-            <p>Publica aquí las condiciones que autorice el negocio para productos dañados, incorrectos o con empaque abierto. No prometas cambios o reembolsos sin confirmar el procedimiento.</p>
+            <p>Si recibes un producto incorrecto o con daño visible, contacta a NAMOCA por WhatsApp e indica el folio de tu pedido para revisar el caso y las opciones disponibles.</p>
           </article>
           <article class="policy-card">
             <h3>Privacidad</h3>
-            <p>Usa los datos del formulario solo para atender y dar seguimiento al pedido. Limita el acceso a la hoja de pedidos al personal responsable.</p>
-            <p>Antes de publicar, añade el nombre y contacto del responsable, el uso de los datos y cómo solicitar corrección o eliminación. Evita recopilar información que no sea necesaria.</p>
+            <p>Los datos que envías se usan para atender y dar seguimiento a tu pedido. El acceso a los registros está limitado a las personas responsables de NAMOCA. Para solicitar la revisión o eliminación de tus datos, comunícate por WhatsApp.</p>
             <h3>Pagos</h3>
-            <p>Los pagos se realizan en la plataforma oficial enlazada por el negocio o por el método confirmado directamente. No se reciben datos de tarjeta en el formulario de pedido.</p>
+            <p>El pago se acuerda con NAMOCA después de confirmar el pedido. Este sitio no procesa cobros en línea ni solicita datos de tarjeta o contraseñas.</p>
           </article>
         </div>
-        <p class="callout" style="margin-top:18px">Texto de trabajo: el responsable del negocio y el profesor deben revisar y aprobar las políticas finales antes de abrir ventas.</p>
       </div>
     </section>
 
@@ -345,8 +351,8 @@
           </div>
         </div>
         <div class="contact-card">
-          <h3>Horario de atención</h3>
-          <p class="muted">Añade aquí los días y horarios confirmados por el equipo.</p>
+          <h3>Horario de atención en línea</h3>
+          <p class="muted">Lunes a jueves: 8:00 a. m. a 6:00 p. m.<br>Viernes: 8:00 a. m. a 4:00 p. m.<br>Sábados y domingos: cerrado.</p>
           <h3>¿Tienes dudas?</h3>
           <p class="muted">Escríbenos antes de pagar. Te confirmaremos disponibilidad, total y entrega.</p>
           <a class="text-link" href="https://wa.me/527821124717" target="_blank" rel="noopener noreferrer">Abrir conversación en WhatsApp →</a>
