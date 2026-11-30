@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Conoce NAMOCA, tabletas dentales sabor menta creadas en Montemorelos. Consulta el proceso de pedido y contáctanos.">
+  <title>NAMOCA | Tabletas dentales</title>
+  <style>
+    :root {
+      --ink: #203c31;
+      --muted: #64736a;
+      --green: #176b46;
+      --green-dark: #105437;
+      --pale: #eff5ef;
+      --cream: #faf9f5;
+      --line: #e2e9e2;
+      --gold: #d7ae3b;
+      --white: #fff;
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font: 16px/1.65 Arial, Helvetica, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 800; letter-spacing: 1px; }
+    .brand img { width: 48px; height: 48px; object-fit: contain; }
+    .navlinks { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 600; }
+    .navlinks a:hover, .text-link:hover { color: var(--green); }
+    .button {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border: 1px solid var(--green);
+      border-radius: 6px;
+      background: var(--green);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      transition: background .15s;
+    }
+    .button:hover { background: var(--green-dark); }
+    .button.secondary { background: var(--white); color: var(--green-dark); }
+    .button.secondary:hover { background: var(--pale); }
+    .button.pending { background: #f1f2ef; border-color: #d9ded8; color: #68736c; cursor: default; }
+    .eyebrow { color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    .hero { padding: 55px 0; background: #f7f8f5; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; }
+    h1 { max-width: 610px; margin: 12px 0 16px; font-size: clamp(38px, 5vw, 54px); line-height: 1.12; }
+    h2 { margin: 8px 0 14px; font-size: clamp(27px, 3.5vw, 35px); line-height: 1.2; }
+    h3 { margin: 8px 0; font-size: 19px; line-height: 1.3; }
+    p { margin: 8px 0 16px; }
+    .lead { max-width: 545px; color: var(--muted); font-size: 18px; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .hero-note { margin-top: 16px; color: var(--muted); font-size: 13px; }
+    .photo-placeholder {
+      min-height: 300px;
+      display: grid;
+      place-items: center;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #f1f3ef;
+      color: var(--muted);
+      text-align: center;
+    }
+    .photo-placeholder strong { display: block; color: var(--ink); font-size: 16px; }
+    .photo-placeholder span { display: block; font-size: 13px; }
+    .photo-symbol { display: none; }
+    .section { padding: 58px 0; }
+    .section.soft, .section.cream { background: #f7f8f5; }
+    .section-head { max-width: 720px; margin-bottom: 28px; }
+    .section-head p { color: var(--muted); }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .product-photo {
+      min-height: 210px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #f1f3ef;
+      color: var(--muted);
+      text-align: center;
+    }
+    .product-photo strong { display: block; color: var(--ink); }
+    .product-card, .info-card, .step, .policy-card, .loyalty-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: none;
+    }
+    .product-card .price { margin: 16px 0 5px; font-size: 40px; font-weight: 800; letter-spacing: -1.5px; }
+    .muted, .fine { color: var(--muted); }
+    .fine { font-size: 13px; }
+    .buy-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; align-items: start; }
+    .steps { display: grid; gap: 12px; }
+    .step { display: grid; grid-template-columns: 35px 1fr; gap: 12px; align-items: start; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+    .step-number {
+      width: 30px; height: 30px; display: grid; place-items: center;
+      border-radius: 4px; background: var(--pale); color: var(--green-dark); font-weight: 800;
+    }
+    .step p { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+    .pay-card { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #f7f8f5; color: var(--ink); }
+    .pay-card p { color: var(--muted); }
+    .pay-card .eyebrow { color: var(--green); }
+    .pay-card .button.secondary { margin-top: 12px; }
+    .pay-card .button.pending { margin-top: 12px; width: 100%; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .policy-card h3 { color: var(--green-dark); }
+    .policy-card p, .policy-card li { color: var(--muted); font-size: 14px; }
+    .policy-card ul { padding-left: 19px; }
+    .callout { padding: 12px 15px; border-left: 3px solid var(--gold); background: #faf8f0; color: #5e5437; font-size: 14px; }
+    .loyalty-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 25px; align-items: center; }
+    .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .map-placeholder {
+      min-height: 280px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #f1f3ef;
+    }
+    .map-placeholder iframe { width: 100%; height: 280px; border: 0; }
+    .contact-card { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #f7f8f5; }
+    .footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-brand { display: flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 800; }
+    .footer-brand img { width: 32px; height: 32px; object-fit: contain; }
+    @media (max-width: 800px) {
+      .nav { align-items: flex-start; flex-direction: column; justify-content: center; padding: 15px 0; }
+      .navlinks { gap: 14px; flex-wrap: wrap; font-size: 13px; }
+      .hero-grid, .buy-grid, .loyalty-grid { grid-template-columns: 1fr; }
+      .hero { padding: 50px 0; }
+      .photo-placeholder { min-height: 260px; }
+      .section { padding: 55px 0; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 30px, 1120px); }
+      .product-grid, .split, .social-grid { grid-template-columns: 1fr; }
+      .product-photo { min-height: 190px; }
+      .button-row .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="NAMOCA, inicio">
+      <img src="logo_namoca_new.png" alt="">
+      <span>NAMOCA</span>
+    </a>
+    <nav class="navlinks" aria-label="Navegación principal">
+      <a href="#producto">Producto</a>
+      <a href="#como-comprar">Cómo comprar</a>
+      <a href="#promociones">Lealtad</a>
+      <a href="#contacto">Contacto</a>
+      <a class="button" href="pedido-namoca.html">Hacer pedido</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Tabletas dentales · Menta</div>
+          <h1>Tu rutina diaria, en un formato práctico.</h1>
+          <p class="lead">Conoce NAMOCA: un emprendimiento local que ofrece tabletas dentales sabor menta en un frasco de 90 unidades.</p>
+          <div class="button-row">
+            <a class="button" href="pedido-namoca.html">Hacer pedido</a>
+            <a class="button secondary" href="https://wa.me/527821124717?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20NAMOCA." target="_blank" rel="noopener noreferrer">Preguntar por WhatsApp</a>
+          </div>
+          <p class="hero-note">Un frasco · 90 tabletas · <strong>$80 MXN</strong></p>
+        </div>
+        <div class="photo-placeholder" aria-label="Espacio para fotografía real del producto">
+          <div><strong>Aquí va una foto real del frasco</strong><span>Reemplaza este espacio por una foto del producto.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="producto">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Conoce el producto</div>
+          <h2>Una presentación sencilla y clara.</h2>
+          <p>Consulta la presentación, el contenido y el precio antes de enviar tu pedido.</p>
+        </div>
+        <div class="product-grid">
+          <div class="product-photo"><div><strong>Foto real 1</strong>Frasco de frente</div></div>
+          <div class="product-photo"><div><strong>Foto real 2</strong>Contenido y empaque</div></div>
+          <article class="product-card">
+            <div class="eyebrow">Presentación</div>
+            <h3>Tabletas dentales NAMOCA · Menta</h3>
+            <p class="muted">Frasco con 90 tabletas</p>
+            <div class="price">$80 <span style="font-size:16px;font-weight:600;letter-spacing:0">MXN</span></div>
+            <p class="fine">El costo de entrega y la disponibilidad se confirman antes de completar la compra.</p>
+            <a class="button" href="pedido-namoca.html">Solicitar este producto</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="como-comprar">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Proceso de compra</div>
+          <h2>Tu pedido, paso a paso.</h2>
+          <p>El pedido se registra y se confirma por WhatsApp. Los sellos se acreditan cuando la compra ya fue pagada y entregada.</p>
+        </div>
+        <div class="buy-grid">
+          <div class="steps">
+            <article class="step"><span class="step-number">1</span><div><h3>Completa el formulario</h3><p>Escribe tu nombre, teléfono, cantidad y forma de entrega. Revisa tus datos antes de enviarlo.</p></div></article>
+            <article class="step"><span class="step-number">2</span><div><h3>Espera la confirmación</h3><p>NAMOCA te contactará para confirmar disponibilidad, costo final y lugar o método de entrega.</p></div></article>
+            <article class="step"><span class="step-number">3</span><div><h3>Realiza el pago acordado</h3><p>Usa únicamente el enlace oficial de pago que te comparta NAMOCA, o acuerda transferencia/contraentrega por WhatsApp.</p></div></article>
+            <article class="step"><span class="step-number">4</span><div><h3>Envía el comprobante y recibe confirmación</h3><p>Si pagaste por transferencia o con una pasarela, comparte el comprobante por WhatsApp. No envíes números de tarjeta ni contraseñas.</p></div></article>
+          </div>
+          <aside class="pay-card" id="pago">
+            <div class="eyebrow">Pago seguro</div>
+            <h3>Compra solo después de confirmar tu pedido.</h3>
+            <p>El enlace de Mercado Pago debe ser creado por la cuenta oficial del negocio y mostrar el precio correcto. No ingreses información bancaria en este sitio.</p>
+            <span class="button pending" aria-disabled="true">Enlace de Mercado Pago pendiente</span>
+            <p class="fine">Antes de publicar, reemplaza este aviso por el enlace de pago real y aprobado.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pedido">
+      <div class="wrap split">
+        <div>
+          <div class="eyebrow">Formulario de pedido</div>
+          <h2>Cuéntanos qué necesitas.</h2>
+          <p class="muted">Elige la cantidad de frascos, registra tus datos y envía el resumen a NAMOCA por WhatsApp.</p>
+          <a class="button" href="pedido-namoca.html">Abrir pedidos NAMOCA</a>
+          <p class="fine">Cada 5 sellos acumulados puedes solicitar $20 MXN de descuento en tu siguiente pedido. El saldo se verifica al confirmar la compra.</p>
+        </div>
+        <div class="info-card">
+          <div class="eyebrow">Campos que debe incluir</div>
+          <h3>Datos que pediremos</h3>
+          <ul class="muted">
+            <li>Nombre y teléfono de contacto</li>
+            <li>Cantidad de frascos</li>
+            <li>Entrega o punto de encuentro acordado</li>
+            <li>Método de pago preferido</li>
+            <li>Consentimiento para usar los datos en este pedido</li>
+          </ul>
+          <p class="fine">No solicites datos de tarjeta, contraseñas ni fotografías de documentos oficiales.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cream" id="politicas">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Información antes de pedir</div>
+          <h2>Políticas y cuidado de tus datos.</h2>
+          <p>Completa y confirma estas condiciones con el responsable del negocio antes de publicar la página.</p>
+        </div>
+        <div class="split">
+          <article class="policy-card">
+            <h3>Pedidos y entregas</h3>
+            <p>La solicitud se confirma cuando NAMOCA verifica disponibilidad, precio total, forma de pago y entrega. El costo de entrega debe comunicarse antes del pago.</p>
+            <h3>Cambios o devoluciones</h3>
+            <p>Publica aquí las condiciones que autorice el negocio para productos dañados, incorrectos o con empaque abierto. No prometas cambios o reembolsos sin confirmar el procedimiento.</p>
+          </article>
+          <article class="policy-card">
+            <h3>Privacidad</h3>
+            <p>Usa los datos del formulario solo para atender y dar seguimiento al pedido. Limita el acceso a la hoja de pedidos al personal responsable.</p>
+            <p>Antes de publicar, añade el nombre y contacto del responsable, el uso de los datos y cómo solicitar corrección o eliminación. Evita recopilar información que no sea necesaria.</p>
+            <h3>Pagos</h3>
+            <p>Los pagos se realizan en la plataforma oficial enlazada por el negocio o por el método confirmado directamente. No se reciben datos de tarjeta en el formulario de pedido.</p>
+          </article>
+        </div>
+        <p class="callout" style="margin-top:18px">Texto de trabajo: el responsable del negocio y el profesor deben revisar y aprobar las políticas finales antes de abrir ventas.</p>
+      </div>
+    </section>
+
+    <section class="section" id="promociones">
+      <div class="wrap loyalty-grid">
+        <div>
+          <div class="eyebrow">Clientes frecuentes</div>
+          <h2>Una razón para volver.</h2>
+          <p class="muted">Recibe un sello por cada frasco de un pedido pagado y entregado. Al juntar cinco sellos, puedes solicitar $20 MXN de descuento en un pedido posterior.</p>
+          <p class="fine">El equipo verifica el saldo con el teléfono usado en tus pedidos. Si un pedido se cancela, no suma sellos.</p>
+        </div>
+        <div class="loyalty-card">
+          <h3>Programa de sellos NAMOCA</h3>
+          <p><strong>5 sellos = $20 MXN de descuento</strong></p>
+          <p class="muted">Un sello por frasco. El descuento se valida al hacer el pedido y se aplica una vez por pedido.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="ubicacion">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Ubicación y opiniones</div>
+          <h2>Encuentra NAMOCA y comparte tu experiencia.</h2>
+          <p>El mapa muestra Montemorelos como zona general. Añade solo una ubicación pública autorizada; no publiques una dirección particular sin permiso.</p>
+        </div>
+        <div class="social-grid">
+          <div class="map-placeholder">
+            <iframe title="Mapa de Montemorelos, Nuevo León" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Montemorelos%2C%20Nuevo%20Le%C3%B3n&output=embed"></iframe>
+          </div>
+          <div class="contact-card">
+            <h3>Zona de atención</h3>
+            <p class="muted">Montemorelos, Nuevo León. Confirma por WhatsApp el punto de entrega y la disponibilidad antes de desplazarte.</p>
+            <a class="button secondary" href="https://www.google.com/maps/search/?api=1&query=Montemorelos%2C%20Nuevo%20Le%C3%B3n" target="_blank" rel="noopener noreferrer">Abrir mapa</a>
+            <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+            <h3>Opiniones en Google</h3>
+            <p class="muted">Este botón requiere el enlace de opiniones del Perfil de Negocio de Google. No uses un enlace de búsqueda genérico como si fuera el perfil del negocio.</p>
+            <span class="button pending" aria-disabled="true">Enlace de opiniones pendiente</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="wrap split">
+        <div>
+          <div class="eyebrow">Redes y contacto</div>
+          <h2>Hablemos de tu pedido.</h2>
+          <p class="muted">Escríbenos por WhatsApp para consultar disponibilidad, confirmar el pago o compartir un comprobante.</p>
+          <div class="button-row">
+            <a class="button" href="https://wa.me/527821124717?text=Hola%2C%20quiero%20consultar%20un%20pedido%20de%20NAMOCA." target="_blank" rel="noopener noreferrer">WhatsApp NAMOCA</a>
+            <a class="button secondary" href="https://www.instagram.com/namocamx/" target="_blank" rel="noopener noreferrer">Instagram @namocamx</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <h3>Horario de atención</h3>
+          <p class="muted">Añade aquí los días y horarios confirmados por el equipo.</p>
+          <h3>¿Tienes dudas?</h3>
+          <p class="muted">Escríbenos antes de pagar. Te confirmaremos disponibilidad, total y entrega.</p>
+          <a class="text-link" href="https://wa.me/527821124717" target="_blank" rel="noopener noreferrer">Abrir conversación en WhatsApp →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <div class="footer-brand"><img src="logo_namoca_new.png" alt=""><span>NAMOCA</span></div>
+      <span>Emprendimiento local · Montemorelos, Nuevo León</span>
+      <a href="#politicas">Políticas y privacidad</a>
+    </div>
+  </footer>
+</body>
+</html>

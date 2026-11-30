@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Haz tu pedido | NAMOCA</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #203c31;
+      --muted: #64736a;
+      --green: #176b46;
+      --line: #e2e9e2;
+      --soft: #f5f7f4;
+      --white: #fff;
+      --error: #a12c2c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 22px 14px;
+      background: var(--soft);
+      color: var(--ink);
+      font: 16px/1.5 Arial, Helvetica, sans-serif;
+    }
+    main { max-width: 580px; margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 18px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 800; letter-spacing: 1px; }
+    .brand img { width: 40px; height: 40px; object-fit: contain; }
+    .back { color: var(--green); font-size: 14px; font-weight: 700; }
+    h1 { margin: 0 0 5px; font-size: 27px; line-height: 1.2; }
+    h2 { margin: 0 0 12px; font-size: 16px; }
+    p { margin: 7px 0 13px; }
+    .intro, .help { color: var(--muted); font-size: 14px; }
+    .card { margin-top: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+    .product { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .product small { display: block; color: var(--muted); }
+    .price { margin-top: 3px; font-size: 20px; font-weight: 800; }
+    .quantity { display: flex; align-items: center; gap: 9px; }
+    .quantity button { width: 36px; height: 36px; border: 1px solid var(--green); border-radius: 50%; background: var(--white); color: var(--green); font-size: 21px; cursor: pointer; }
+    .quantity output { min-width: 24px; text-align: center; font-weight: 700; }
+    label { display: block; margin-top: 12px; font-size: 14px; font-weight: 700; }
+    input, select, textarea {
+      width: 100%;
+      margin-top: 5px;
+      padding: 11px 12px;
+      border: 1px solid #cbd6cc;
+      border-radius: 7px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+    }
+    input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--green); }
+    textarea { min-height: 76px; resize: vertical; }
+    .check { display: flex; align-items: flex-start; gap: 9px; font-weight: 400; }
+    .check input { flex: 0 0 18px; margin-top: 2px; }
+    .check span { font-size: 14px; }
+    .loyalty { padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); }
+    .summary { display: flex; justify-content: space-between; gap: 12px; margin: 6px 0; color: var(--muted); }
+    .summary.total { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink); font-size: 20px; font-weight: 800; }
+    .button {
+      display: inline-flex;
+      width: 100%;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 12px;
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--green);
+      color: var(--white);
+      font: inherit;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+    .button:disabled { opacity: .6; cursor: wait; }
+    .whatsapp { background: #167447; }
+    .message { min-height: 22px; margin-top: 10px; font-size: 14px; }
+    .message.error { color: var(--error); }
+    .message.success { color: var(--green); }
+    .fine { margin-top: 14px; color: var(--muted); font-size: 12px; }
+    .hidden { display: none !important; }
+    .honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    @media (max-width: 420px) {
+      body { padding: 16px 10px; }
+      .card { padding: 15px; }
+      header { align-items: flex-start; }
+      .brand { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="index.html"><img src="logo_namoca_new.png" alt=""><span>NAMOCA</span></a>
+      <a class="back" href="index.html">Volver al sitio</a>
+    </header>
+    <h1>Haz tu pedido</h1>
+    <p class="intro">Tabletas dentales sabor menta · 90 por frasco · $80 MXN cada uno.</p>
+
+    <form id="orderForm" novalidate>
+      <section class="card" aria-labelledby="productHeading">
+        <h2 id="productHeading">1 · Tu producto</h2>
+        <div class="product">
+          <div><strong>NAMOCA · Menta</strong><small>Frasco con 90 tabletas</small><div class="price">$80 MXN c/u</div></div>
+          <div class="quantity" aria-label="Cantidad de frascos">
+            <button type="button" id="minus" aria-label="Quitar un frasco">−</button>
+            <output id="quantity" aria-live="polite">1</output>
+            <button type="button" id="plus" aria-label="Agregar un frasco">+</button>
+          </div>
+        </div>
+        <p class="help">La disponibilidad y cualquier costo de entrega se confirmarán por WhatsApp antes del pago.</p>
+      </section>
+
+      <section class="card" aria-labelledby="customerHeading">
+        <h2 id="customerHeading">2 · Tus datos</h2>
+        <label for="customerName">Nombre</label>
+        <input id="customerName" name="name" autocomplete="name" maxlength="100" required placeholder="Tu nombre">
+
+        <label for="phone">Teléfono de WhatsApp (10 dígitos)</label>
+        <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="20" required placeholder="Ej. 782 112 4717">
+
+        <label for="delivery">Entrega</label>
+        <select id="delivery" name="delivery" required>
+          <option value="">Elige una opción</option>
+          <option value="Acordar por WhatsApp">Acordar por WhatsApp</option>
+          <option value="Punto de entrega por confirmar">Punto de entrega por confirmar</option>
+        </select>
+
+        <label for="payment">Método de pago preferido</label>
+        <select id="payment" name="payment" required>
+          <option value="">Elige una opción</option>
+          <option value="Transferencia o depósito">Transferencia o depósito</option>
+          <option value="Contraentrega, sujeto a confirmación">Contraentrega, sujeto a confirmación</option>
+        </select>
+
+        <label for="notes">Notas (opcional)</label>
+        <textarea id="notes" name="notes" maxlength="300" placeholder="Indica un punto de entrega o alguna nota para el equipo"></textarea>
+
+        <div class="loyalty" style="margin-top:14px">
+          <label class="check" for="redeem">
+            <input id="redeem" name="redeem" type="checkbox">
+            <span>Quiero solicitar $20 MXN de descuento. Se canjean 5 sellos y el equipo verificará mi saldo.</span>
+          </label>
+          <p class="fine">Ganas 1 sello por cada frasco cuando el pedido esté pagado y entregado. Los sellos no se acreditan al solo enviar la solicitud.</p>
+        </div>
+
+        <label class="check" for="privacy" style="margin-top:14px">
+          <input id="privacy" name="privacy" type="checkbox" required>
+          <span>Acepto que NAMOCA use estos datos para responder y coordinar este pedido.</span>
+        </label>
+
+        <label class="honeypot" aria-hidden="true">No llenar<input id="website" name="website" tabindex="-1" autocomplete="off"></label>
+      </section>
+
+      <section class="card" aria-labelledby="summaryHeading">
+        <h2 id="summaryHeading">3 · Resumen</h2>
+        <div class="summary"><span id="subtotalLabel">1 frasco × $80</span><strong id="subtotal">$80 MXN</strong></div>
+        <div class="summary hidden" id="discountRow"><span>Descuento solicitado</span><strong>$20 MXN por validar</strong></div>
+        <div class="summary total"><span>Total estimado</span><strong id="total">$80 MXN</strong></div>
+        <p class="fine">El total no resta el descuento hasta que el equipo revise tus sellos y lo apruebe. No ingreses datos bancarios en este formulario.</p>
+        <button class="button" id="submitButton" type="submit">Registrar pedido</button>
+        <p class="message" id="status" role="status" aria-live="polite"></p>
+        <div id="confirmation" class="hidden">
+          <p class="message success" id="confirmationText"></p>
+          <a class="button whatsapp" id="whatsappLink" target="_blank" rel="noopener noreferrer">Enviar resumen por WhatsApp</a>
+        </div>
+      </section>
+    </form>
+
+    <p class="fine">Tu solicitud queda pendiente hasta que NAMOCA confirme disponibilidad, entrega y pago. El pago en línea con Mercado Pago se agregará cuando el negocio proporcione su enlace oficial.</p>
+  </main>
+  <script>
+    (function () {
+      const PRICE = 80;
+      let quantity = 1;
+      const form = document.getElementById('orderForm');
+      const status = document.getElementById('status');
+      const submitButton = document.getElementById('submitButton');
+
+      function money(value) {
+        return '$' + value.toLocaleString('es-MX') + ' MXN';
+      }
+
+      function updateSummary() {
+        const subtotal = quantity * PRICE;
+        const redeem = document.getElementById('redeem').checked;
+        document.getElementById('quantity').textContent = quantity;
+        document.getElementById('subtotalLabel').textContent = quantity + (quantity === 1 ? ' frasco' : ' frascos') + ' × $80';
+        document.getElementById('subtotal').textContent = money(subtotal);
+        document.getElementById('discountRow').classList.toggle('hidden', !redeem);
+        document.getElementById('total').textContent = money(subtotal);
+      }
+
+      function showError(message) {
+        status.textContent = message;
+        status.className = 'message error';
+      }
+
+      document.getElementById('minus').addEventListener('click', function () {
+        quantity = Math.max(1, quantity - 1);
+        updateSummary();
+      });
+      document.getElementById('plus').addEventListener('click', function () {
+        quantity = Math.min(20, quantity + 1);
+        updateSummary();
+      });
+      document.getElementById('redeem').addEventListener('change', updateSummary);
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        status.textContent = '';
+        status.className = 'message';
+        document.getElementById('confirmation').classList.add('hidden');
+
+        if (!form.reportValidity()) return;
+        const phone = document.getElementById('phone').value.replace(/\D/g, '');
+        if (phone.length !== 10) {
+          showError('Escribe un teléfono mexicano de 10 dígitos.');
+          return;
+        }
+        if (document.getElementById('website').value) return;
+
+        const payload = {
+          folio: 'NM-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
+          name: document.getElementById('customerName').value.trim(),
+          phone: phone,
+          quantity: quantity,
+          delivery: document.getElementById('delivery').value,
+          payment: document.getElementById('payment').value,
+          notes: document.getElementById('notes').value.trim(),
+          redeem: document.getElementById('redeem').checked,
+          privacyAccepted: document.getElementById('privacy').checked
+        };
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'Registrando pedido…';
+        try {
+          const response = await fetch('/.netlify/functions/registrar-pedido', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+          if (!response.ok || !result.ok) {
+            throw new Error(result.message || 'No se pudo registrar el pedido. Intenta de nuevo o contacta a NAMOCA.');
+          }
+          const amount = money(result.total);
+          const message = [
+            'Hola, envié un pedido NAMOCA.',
+            'Folio: ' + result.folio,
+            'Producto: ' + quantity + (quantity === 1 ? ' frasco' : ' frascos') + ' de tabletas dentales Menta',
+            'Total estimado: ' + amount,
+            'Entrega: ' + payload.delivery,
+            'Pago preferido: ' + payload.payment,
+            payload.redeem ? 'Solicité $20 de descuento por 5 sellos; queda pendiente de validación.' : '',
+            payload.notes ? 'Nota: ' + payload.notes : ''
+          ].filter(Boolean).join('\n');
+          document.getElementById('confirmationText').textContent = 'Pedido registrado con folio ' + result.folio + '. Tu total estimado es ' + amount + '. Ahora confirma los detalles por WhatsApp.';
+          const whatsapp = document.getElementById('whatsappLink');
+          whatsapp.href = 'https://wa.me/527821124717?text=' + encodeURIComponent(message);
+          document.getElementById('confirmation').classList.remove('hidden');
+          status.textContent = '';
+        } catch (error) {
+          showError(error.message);
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = 'Registrar pedido';
+        }
+      });
+
+      updateSummary();
+    }());
+  </script>
+</body>
+</html>
